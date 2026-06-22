@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ advert.title }}{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <div class="post-meta">
+        <span>Автор: <a href="">{{ advert.author.username }}</a></span>
+        <span>{{ advert.created_at|date:'d.m.Y H:i' }}</span>
+    </div>
+    <h1> {{ advert.title }}</h1>
+    {% if advert.category %}
+        <p class="category-label">Категория: {{ advert.category.name }}</p>
+    {% else %}
+        <p class="category-label muted">Без категории</p>
+    {% endif %}
+    <div class="tags">
+        {% for tag in advert.tags.all %}
+            <span class="tag">{{ tag.name }}</span>
+        {% endfor %}
+    </div>
+    <p class="post-text">{{ advert.text|linebreaksbr }}</p>
+    <div class="image-grid">
+        {% if post.image1 %}
+        <img src="{{ advert.image1.url}}" alt="Изображение 1 к посту">
+        {% endif %}
+        {% if post.image2 %}
+        <img src="{{ advert.image2.url}}" alt="Изображение 2 к посту">
+        {% endif %}
+        {% if post.image3 %}
+        <img src="{{ advert.image3.url}}" alt="Изображение 3 к посту">
+        {% endif %}
+    </div>
+    <div class="post-actions">
+        {% if user.is_authenticated %}
+            <form method="post" action="">
+                {% csrf_token %}
+                <button type="submit">
+                    {% if user in advert.likes.all %}Убрать лайк{% else %}Поставить лайк{% endif %}
+                </button>
+            </form>
+        {% endif %}
+        <span>Лайков: {{ advert.like_count }}</span>
+    </div>
+
+    <div class="post-actions">
+        {% if user == advert.author %}
+            <a class="button" href="">Редактировать</a>
+        {% endif %}
+
+        {% if user == advert.author or user.is_staff %}
+            <a class="button danger" href="">Удалить</a>
+        {% endif %}
+    </div>
+</article>
+{% endblock content%}
