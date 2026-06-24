@@ -15,7 +15,7 @@ def register_view(request):
             user = form.save()
             #сразу авторизуем пользователя
             login(request, user)
-            return redirect('bbord:advert_detail')
+            return redirect('bbord:advert_list')
     else:
         form = CustomUserCreationForm()
 

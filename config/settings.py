@@ -127,4 +127,9 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 AUTH_USER_MODEL = 'users.CustomUser'
-# LOGIN_REDIRECT_URL = 'bbord:advert_detail'
+#куда перевести пользователя при необходимости аутентификации
+LOGIN_URL = 'users:login'
+#куда перевести пользователя после аутентификации
+LOGIN_REDIRECT_URL='bbord:main'
+#куда перевести пользователя после выхода из учетки
+LOGOUT_REDIRECT_URL='bbord:main'
